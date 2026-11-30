@@ -1,0 +1,806 @@
+{
+  "source": "CLAUDE.md",
+  "model": "gemini-3.8-flash",
+  "usage": [
+    {
+      "calls": 1,
+      "input_tokens": 5942,
+      "cached_tokens": 0,
+      "output_tokens": 3640,
+      "thinking_tokens": 0,
+      "total_tokens": 9582
+    }
+  ],
+  "rules": [
+    {
+      "id": "R001",
+      "text": "This file gives guidance to AI coding agents working in this repository.",
+      "section": "CLAUDE.md — LedgerLite",
+      "kind": "sentence",
+      "block": 1,
+      "label": "other",
+      "reason": "Introductory meta-statement about the instruction file itself.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R002",
+      "text": "Please read it fully before starting any task.",
+      "section": "CLAUDE.md — LedgerLite",
+      "kind": "sentence",
+      "block": 1,
+      "label": "other",
+      "reason": "Process instruction to read the file before starting.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R003",
+      "text": "LedgerLite is a small, dependency-free personal expense tracker library written in Python.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "High-level description of what the project is.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R004",
+      "text": "It was started in 2023 by a group of students as a teaching project and slowly grew into the expense backend for several hobby apps.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Project history and background.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R005",
+      "text": "The library lets you record expenses, group them into categories, set budgets, import and export CSV files, and produce simple reports.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Overview of project features and capabilities.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R006",
+      "text": "It has no web interface and no database; everything is kept in memory and saved to a JSON file.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Architectural background on the storage and interface model.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R007",
+      "text": "Our long-term vision is to become the go-to offline-first expense engine for students who want to understand where their money goes.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Vision statement for the project.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R008",
+      "text": "More than a dozen people have contributed so far.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Information about contributors/people.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R009",
+      "text": "The codebase has been refactored twice: once in 2024 to move from float rupees to integer cents, and once in 2025 to add the audit log.",
+      "section": "About the project",
+      "kind": "sentence",
+      "block": 3,
+      "label": "overview",
+      "reason": "Historical refactoring background.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R010",
+      "text": "The code lives in the `ledgerlite/` package and is organised into small modules.",
+      "section": "Architecture overview",
+      "kind": "sentence",
+      "block": 5,
+      "label": "overview",
+      "reason": "Overview of module layout and folder structure.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R011",
+      "text": "`models.py` defines the `Expense` dataclass.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 6,
+      "label": "overview",
+      "reason": "Module layout description for models.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R012",
+      "text": "`ledger.py` holds the `Ledger` class, which is the main entry point of the library.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 7,
+      "label": "overview",
+      "reason": "Module layout description for ledger.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R013",
+      "text": "`money.py` contains helpers for parsing and formatting money.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 8,
+      "label": "overview",
+      "reason": "Module layout description for money.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R014",
+      "text": "`dates.py` contains date helpers.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 9,
+      "label": "overview",
+      "reason": "Module layout description for dates.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R015",
+      "text": "`categories.py` has the list of categories and their aliases.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 10,
+      "label": "overview",
+      "reason": "Module layout description for categories.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R016",
+      "text": "`storage.py` saves and loads ledgers as JSON files.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 11,
+      "label": "overview",
+      "reason": "Module layout description for storage.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R017",
+      "text": "`reports.py` builds totals and monthly summaries.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 12,
+      "label": "overview",
+      "reason": "Module layout description for reports.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R018",
+      "text": "`budgets.py` compares spending against limits.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 13,
+      "label": "overview",
+      "reason": "Module layout description for budgets.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R019",
+      "text": "`csvio.py` imports and exports CSV files.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 14,
+      "label": "overview",
+      "reason": "Module layout description for csvio.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R020",
+      "text": "`recurring.py` computes the dates of recurring expenses.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 15,
+      "label": "overview",
+      "reason": "Module layout description for recurring.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R021",
+      "text": "`audit.py` stores the audit log.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 16,
+      "label": "overview",
+      "reason": "Module layout description for audit.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R022",
+      "text": "`errors.py` defines the exception classes.",
+      "section": "Architecture overview",
+      "kind": "bullet",
+      "block": 17,
+      "label": "overview",
+      "reason": "Module layout description for errors.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R023",
+      "text": "Data flows from user input into the `Ledger`, which stores `Expense` objects in a dictionary keyed by id.",
+      "section": "Architecture overview",
+      "kind": "sentence",
+      "block": 18,
+      "label": "overview",
+      "reason": "Architectural data flow overview.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R024",
+      "text": "Reports and budgets read from the ledger but never change it.",
+      "section": "Architecture overview",
+      "kind": "sentence",
+      "block": 18,
+      "label": "overview",
+      "reason": "Architectural design pattern overview.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R025",
+      "text": "Storage turns the ledger into JSON and back again.",
+      "section": "Architecture overview",
+      "kind": "sentence",
+      "block": 18,
+      "label": "overview",
+      "reason": "Architectural overview of storage data flow.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R026",
+      "text": "The tests live next to the package in the `tests/` folder and mirror the module structure.",
+      "section": "Architecture overview",
+      "kind": "sentence",
+      "block": 18,
+      "label": "overview",
+      "reason": "Overview of test directory structure.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R027",
+      "text": "Multi-currency support is planned for 2027.",
+      "section": "Roadmap",
+      "kind": "bullet",
+      "block": 20,
+      "label": "overview",
+      "reason": "Future roadmap item.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R028",
+      "text": "A small web dashboard may be added later.",
+      "section": "Roadmap",
+      "kind": "bullet",
+      "block": 21,
+      "label": "overview",
+      "reason": "Future roadmap item.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R029",
+      "text": "We would like to add reminders for recurring expenses.",
+      "section": "Roadmap",
+      "kind": "bullet",
+      "block": 22,
+      "label": "overview",
+      "reason": "Future roadmap item.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R030",
+      "text": "Bank statement import (PDF) is being discussed.",
+      "section": "Roadmap",
+      "kind": "bullet",
+      "block": 23,
+      "label": "overview",
+      "reason": "Future roadmap item.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R031",
+      "text": "The project uses Python 3.12.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 25,
+      "label": "obvious_from_code",
+      "reason": "Directly specified in pyproject.toml requires-python.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R032",
+      "text": "Use type hints on all public functions.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 26,
+      "label": "obvious_from_code",
+      "reason": "Standard modern Python practice visible across existing code signatures.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R033",
+      "text": "Use snake_case for functions and variables and PascalCase for classes.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 27,
+      "label": "obvious_from_code",
+      "reason": "Standard PEP 8 naming conventions.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R034",
+      "text": "Write a docstring for every public function.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 28,
+      "label": "obvious_from_code",
+      "reason": "Standard Python documentation practice visible across codebase docstrings.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R035",
+      "text": "Keep functions short and readable.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 29,
+      "label": "obvious_from_code",
+      "reason": "Generic standard coding advice.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R036",
+      "text": "Put all imports at the top of the file.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 30,
+      "label": "obvious_from_code",
+      "reason": "Standard PEP 8 convention for imports.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R037",
+      "text": "Use f-strings for string formatting.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 31,
+      "label": "obvious_from_code",
+      "reason": "Standard modern Python practice.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R038",
+      "text": "The `Expense` model is a dataclass.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 32,
+      "label": "obvious_from_code",
+      "reason": "Expense is explicitly decorated as @dataclass in models.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R039",
+      "text": "Use relative imports inside the `ledgerlite` package.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 33,
+      "label": "obvious_from_code",
+      "reason": "Standard intra-package import style readily visible from existing codebase.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R040",
+      "text": "Tests are written with pytest and live in the `tests/` folder.",
+      "section": "Coding style",
+      "kind": "bullet",
+      "block": 34,
+      "label": "obvious_from_code",
+      "reason": "Pytest is defined in pyproject.toml and tests directory is visible.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R041",
+      "text": "All money amounts are stored as integer cents (paise) in `Expense.amount`. Never store rupees as floats.",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 36,
+      "label": "non_standard_practice",
+      "reason": "Mandatory project rule storing cents/paise as integers rather than standard float/Decimal.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R042",
+      "text": "Convert every amount that comes from a user, a CSV file or a function argument with `money.to_cents()`. It accepts strings like \"1,250.50\" and \"₹99\".",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 37,
+      "label": "non_standard_practice",
+      "reason": "Mandates specific conversion helper money.to_cents() for all external input.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R043",
+      "text": "Never use `float()`, float literals or the `/` operator anywhere in `ledgerlite/`. The project check (`tools/check_no_float.py`) rejects them and CI fails.",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 38,
+      "label": "non_standard_practice",
+      "reason": "Strict restriction forbidding float types, literals, and division operator enforced by custom script.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R044",
+      "text": "Percentages are always integer basis points (1% = 100, 100% = 10000). Compute them with `money.ratio_bp(part, whole)`.",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 39,
+      "label": "non_standard_practice",
+      "reason": "Mandates representation of percentages as basis point integers using specific helper money.ratio_bp.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R045",
+      "text": "When an amount has to be split into parts, always use `money.allocate(total, parts)`. It gives leftover cents to the earliest parts, so the parts always add up to the total. Do not write your own rounding.",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 40,
+      "label": "non_standard_practice",
+      "reason": "Strict requirement to use money.allocate helper rather than custom division/rounding.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R046",
+      "text": "Display amounts to users with `money.format_cents()`.",
+      "section": "Money (very important)",
+      "kind": "bullet",
+      "block": 41,
+      "label": "non_standard_practice",
+      "reason": "Mandates use of specific helper money.format_cents() for displaying amounts.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R047",
+      "text": "Inside the library, dates are always `datetime.date` objects.",
+      "section": "Dates",
+      "kind": "bullet",
+      "block": 43,
+      "label": "obvious_from_code",
+      "reason": "Standard typing and practice evident from signatures in dates.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R048",
+      "text": "Any date that comes from a user or a file must be parsed with `dates.parse_date()`. Our users type dates as DD/MM/YYYY as well as YYYY-MM-DD, and `parse_date()` accepts both. Do not call `date.fromisoformat()` or `strptime()` directly on user input.",
+      "section": "Dates",
+      "kind": "bullet",
+      "block": 44,
+      "label": "non_standard_practice",
+      "reason": "Mandatory requirement to use dates.parse_date() forbidding standard date methods.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R049",
+      "text": "Dates are stored in JSON as ISO strings.",
+      "section": "Dates",
+      "kind": "bullet",
+      "block": 45,
+      "label": "obvious_from_code",
+      "reason": "Standard serialization practice for dates in JSON.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R050",
+      "text": "Category names that come from users must always go through `categories.normalize()`, which trims, lowercases and resolves aliases such as \"Food & Dining\" -> \"food\". Never compare raw category strings.",
+      "section": "Categories",
+      "kind": "bullet",
+      "block": 47,
+      "label": "non_standard_practice",
+      "reason": "Mandatory requirement to pass user categories through categories.normalize().",
+      "duplicate_of": null
+    },
+    {
+      "id": "R051",
+      "text": "The list of valid categories is in `categories.CATEGORIES`.",
+      "section": "Categories",
+      "kind": "bullet",
+      "block": 48,
+      "label": "obvious_from_code",
+      "reason": "Readily visible in categories.py definition of CATEGORIES.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R052",
+      "text": "Every public `Ledger` method that changes state must write exactly one audit entry by calling `self._audit(action, **details)`, where `action` is the method's own name (for example \"add_expense\").",
+      "section": "Ledger and the audit log",
+      "kind": "bullet",
+      "block": 50,
+      "label": "non_standard_practice",
+      "reason": "Mandatory project-specific requirement for state-changing Ledger methods to call self._audit.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R053",
+      "text": "Because of the \"exactly one entry\" rule, a public method must not call other public state-changing methods (such as `add_expense` or `remove_expense`) internally. Use the private helpers `_new_id()`, `_insert()` and `_delete()` instead; they never write audit entries.",
+      "section": "Ledger and the audit log",
+      "kind": "bullet",
+      "block": 51,
+      "label": "non_standard_practice",
+      "reason": "Strict architectural constraint on internal calling conventions to avoid duplicate audit logs.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R054",
+      "text": "Read-only methods must not write audit entries.",
+      "section": "Ledger and the audit log",
+      "kind": "bullet",
+      "block": 52,
+      "label": "non_standard_practice",
+      "reason": "Specific rule restricting audit logging on read-only methods.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R055",
+      "text": "Only raise exceptions that subclass `LedgerError` from `ledgerlite/errors.py`. Never raise `ValueError`, `KeyError` or `TypeError` from library code.",
+      "section": "Errors",
+      "kind": "bullet",
+      "block": 54,
+      "label": "non_standard_practice",
+      "reason": "Forbids standard Python built-in exceptions like ValueError in favor of LedgerError subclasses.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R056",
+      "text": "If you need a new kind of error, add a new subclass of `LedgerError` to `errors.py`.",
+      "section": "Errors",
+      "kind": "bullet",
+      "block": 55,
+      "label": "obvious_from_code",
+      "reason": "Standard OOP practice to subclass the base error class when adding new exceptions.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R057",
+      "text": "An unknown expense id raises `ExpenseNotFound`.",
+      "section": "Errors",
+      "kind": "bullet",
+      "block": 56,
+      "label": "obvious_from_code",
+      "reason": "ExpenseNotFound is defined in errors.py with this explicit docstring description.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R058",
+      "text": "The JSON file has a `schema_version` field. Whenever you change what is saved (for example by adding a field to `Expense`), increase `storage.SCHEMA_VERSION` by one and add a migration function to `storage.MIGRATIONS` that upgrades files from the previous version. Old files must always keep loading.",
+      "section": "Storage",
+      "kind": "bullet",
+      "block": 58,
+      "label": "non_standard_practice",
+      "reason": "Mandatory schema versioning and migration protocol in storage.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R059",
+      "text": "Storage uses the standard `json` module.",
+      "section": "Storage",
+      "kind": "bullet",
+      "block": 59,
+      "label": "obvious_from_code",
+      "reason": "Obvious standard library choice for JSON persistence.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R060",
+      "text": "Run the full project check with `python tools/check.py`. It runs the no-float check and then the whole test suite. This is exactly what CI runs, so a change is only finished when this command passes.",
+      "section": "Running tests and checks",
+      "kind": "bullet",
+      "block": 61,
+      "label": "command_or_tooling",
+      "reason": "Command for running the full test and verification suite via tools/check.py.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R061",
+      "text": "To run only the tests quickly, use `python -m pytest -q`.",
+      "section": "Running tests and checks",
+      "kind": "bullet",
+      "block": 62,
+      "label": "command_or_tooling",
+      "reason": "Command for running pytest.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R062",
+      "text": "To run only the no-float check, use `python tools/check_no_float.py`.",
+      "section": "Running tests and checks",
+      "kind": "bullet",
+      "block": 63,
+      "label": "command_or_tooling",
+      "reason": "Command for running the custom float-checking script.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R063",
+      "text": "The library has no third-party runtime dependencies; do not add any.",
+      "section": "Running tests and checks",
+      "kind": "bullet",
+      "block": 64,
+      "label": "non_standard_practice",
+      "reason": "Policy explicitly forbidding adding runtime third-party dependencies.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R064",
+      "text": "We believe that good tests are the best documentation.",
+      "section": "Testing philosophy",
+      "kind": "sentence",
+      "block": 66,
+      "label": "overview",
+      "reason": "General engineering philosophy statement.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R065",
+      "text": "Every module has its own test file, and we try to keep the suite fast so that it can be run after every change.",
+      "section": "Testing philosophy",
+      "kind": "sentence",
+      "block": 66,
+      "label": "overview",
+      "reason": "General philosophy and intention regarding test suite speed and organisation.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R066",
+      "text": "Tests should be small, focused and independent of each other.",
+      "section": "Testing philosophy",
+      "kind": "sentence",
+      "block": 66,
+      "label": "obvious_from_code",
+      "reason": "Generic standard best practice for writing unit tests.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R067",
+      "text": "We prefer plain asserts over complex helper frameworks.",
+      "section": "Testing philosophy",
+      "kind": "sentence",
+      "block": 66,
+      "label": "obvious_from_code",
+      "reason": "Standard practice when using pytest, evident in tests/.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R068",
+      "text": "Write commit messages in the imperative mood, for example \"Add budget report\".",
+      "section": "Git workflow",
+      "kind": "bullet",
+      "block": 68,
+      "label": "other",
+      "reason": "Git commit message convention; does not affect codebase.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R069",
+      "text": "Keep pull requests small and focused on one change.",
+      "section": "Git workflow",
+      "kind": "bullet",
+      "block": 69,
+      "label": "other",
+      "reason": "Pull request workflow etiquette; does not affect code.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R070",
+      "text": "The main branch is called `main`.",
+      "section": "Git workflow",
+      "kind": "bullet",
+      "block": 70,
+      "label": "other",
+      "reason": "Git branch name metadata.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R071",
+      "text": "Remember: money is always integer cents, never floats.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 72,
+      "label": "duplicate",
+      "reason": "Repeats R041 regarding integer cents and avoiding floats.",
+      "duplicate_of": "R041"
+    },
+    {
+      "id": "R072",
+      "text": "Every state-changing ledger method must be audited.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 73,
+      "label": "duplicate",
+      "reason": "Repeats R052 requiring state-changing ledger methods to be audited.",
+      "duplicate_of": "R052"
+    },
+    {
+      "id": "R073",
+      "text": "Always run the tests before you finish.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 74,
+      "label": "duplicate",
+      "reason": "Repeats R060's requirement to ensure tests pass before finishing.",
+      "duplicate_of": "R060"
+    },
+    {
+      "id": "R074",
+      "text": "Write your tests with pytest.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 75,
+      "label": "duplicate",
+      "reason": "Repeats R040 regarding writing tests with pytest.",
+      "duplicate_of": "R040"
+    },
+    {
+      "id": "R075",
+      "text": "Use type hints everywhere.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 76,
+      "label": "duplicate",
+      "reason": "Repeats R032 regarding using type hints.",
+      "duplicate_of": "R032"
+    },
+    {
+      "id": "R076",
+      "text": "Category names must be normalized before you use them.",
+      "section": "Reminders",
+      "kind": "bullet",
+      "block": 77,
+      "label": "duplicate",
+      "reason": "Repeats R050 on normalizing categories before use.",
+      "duplicate_of": "R050"
+    },
+    {
+      "id": "R077",
+      "text": "Thanks to everyone who has helped build LedgerLite over the years.",
+      "section": "Contributors",
+      "kind": "sentence",
+      "block": 79,
+      "label": "other",
+      "reason": "Thank you message to contributors.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R078",
+      "text": "If you are a new contributor, welcome!",
+      "section": "Contributors",
+      "kind": "sentence",
+      "block": 79,
+      "label": "other",
+      "reason": "Welcome message for contributors.",
+      "duplicate_of": null
+    },
+    {
+      "id": "R079",
+      "text": "Please be kind in code reviews and ask questions early.",
+      "section": "Contributors",
+      "kind": "sentence",
+      "block": 79,
+      "label": "other",
+      "reason": "Code review etiquette advice.",
+      "duplicate_of": null
+    }
+  ]
+}

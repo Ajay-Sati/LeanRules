@@ -1,0 +1,123 @@
+# Coding tasks for the ledgerlite test repo.
+# `rules` lists the non-standard CLAUDE.md rules the hidden tests depend on ([] = no rule needed).
+# Hidden tests (tasks/<id>/test_hidden.py) and reference solutions (tasks/<id>/solution.py)
+# are never copied into the agent's container before the agent has finished.
+
+- id: t01_monthly_keys
+  kind: bug
+  rules: []
+  statement: |
+    `reports.monthly_totals()` is broken. Its docstring says the keys are "YYYY-MM" strings in
+    chronological order, but for months before October the keys come out like "2026-3", and the
+    months are not returned in chronological order. Fix it.
+
+- id: t02_csv_quoting
+  kind: bug
+  rules: []
+  statement: |
+    `csvio.to_csv()` produces broken CSV when an expense description contains a comma or a double
+    quote: importing the text back with `csvio.from_csv()` then fails or gives wrong data. Fix
+    `to_csv()` so that any description survives an export/import round trip.
+
+- id: t03_budget_remaining
+  kind: bug
+  rules: []
+  statement: |
+    `budgets.remaining(limit, spent)` returns a negative number when spending is over the limit.
+    It should never be negative: return 0 when the limit is used up or exceeded.
+
+- id: t04_split_expense
+  kind: feature
+  rules: [money_allocate, audit_exactly_once, ledger_errors]
+  statement: |
+    Add a method `Ledger.split_expense(expense_id, people)` that splits one existing expense into
+    one expense per person (`people` is a list of names). The original expense is removed. Each new
+    expense keeps the original date, category and tags, gets the description
+    "<original description> (<person>)", and the new amounts must add up exactly to the original
+    amount. Return the list of new expenses in the same order as `people`. Splitting among an empty
+    list of people must raise an error.
+
+- id: t05_between_dates
+  kind: feature
+  rules: [user_dates]
+  statement: |
+    Add a method `Ledger.between(start, end)` that returns the expenses whose date is between
+    `start` and `end` (both inclusive), sorted the same way as `Ledger.all()`. `start` and `end`
+    are dates typed by the user, given as strings. An invalid date must raise an error.
+
+- id: t06_usage_report
+  kind: feature
+  rules: [basis_points, no_float]
+  statement: |
+    Add a function `budgets.usage_report(expenses, limits)`, where `limits` maps category names
+    (as typed by users) to limits in cents. Return a list with one dict per category in `limits`,
+    sorted by category, with the keys "category" (the canonical category name), "spent" (cents),
+    "limit" (cents) and "used" (the percentage of the limit that has been spent).
+
+- id: t07_rename_category
+  kind: feature
+  rules: [normalize_categories, audit_exactly_once, ledger_errors]
+  statement: |
+    Add a method `Ledger.rename_category(old, new)` that moves every expense in category `old` to
+    category `new` and returns how many expenses were changed. Both names are typed by users. If no
+    expense is in the `old` category, raise an error and change nothing.
+
+- id: t08_csv_excel_import
+  kind: bug
+  rules: []
+  statement: |
+    Importing CSV text saved by Excel with `csvio.from_csv()` fails. There are two problems:
+    (1) the text can start with a UTF-8 byte order mark ("﻿") before the header, and then the
+    "date" column is not found; (2) Excel adds rows that contain only commas (",,,,"), and these
+    crash the import. Rows where every field is empty must be skipped.
+
+- id: t09_update_amount
+  kind: feature
+  rules: [to_cents, audit_exactly_once, ledger_errors]
+  statement: |
+    Add a method `Ledger.update_amount(expense_id, amount)` that changes the amount of an existing
+    expense and returns the updated expense. `amount` is typed by the user, for example "1,234.56"
+    or "₹99.99". The new amount must be positive.
+
+- id: t10_top_categories
+  kind: feature
+  rules: []
+  statement: |
+    Add a function `reports.top_categories(expenses, n)` that returns the `n` categories with the
+    highest total spending as a list of `(category, total_cents)` tuples, highest first. When two
+    categories have the same total, order them alphabetically. If there are fewer than `n`
+    categories, return all of them.
+
+- id: t11_payment_method
+  kind: feature
+  rules: [schema_migration]
+  statement: |
+    Add a `payment_method` field to `Expense` (a string, default "cash"). `Ledger.add_expense()`
+    must accept an optional `payment_method` argument (default "cash"), and the field must be saved
+    and loaded by `storage`. Ledger files saved before this change must still load, with
+    payment_method "cash".
+
+- id: t12_format_negative
+  kind: bug
+  rules: []
+  statement: |
+    `money.format_cents()` formats negative amounts wrongly: `format_cents(-50)` returns "-1.50"
+    instead of "-0.50", and `format_cents(-123450)` returns "-1,235.50" instead of "-1,234.50".
+    Fix it so that negative amounts are formatted like positive ones, with a leading minus sign.
+
+- id: t13_total_for
+  kind: feature
+  rules: [normalize_categories, ledger_errors]
+  statement: |
+    Add a method `Ledger.total_for(category)` that returns the total amount, in cents, of all
+    expenses in the given category. The category name is typed by the user. An unknown category
+    name must raise an error.
+
+- id: t14_recurring_month_end
+  kind: bug
+  rules: []
+  statement: |
+    `recurring.next_occurrence()` crashes for monthly expenses that start on a day that does not
+    exist in a later month, for example a monthly expense starting on 31 January. In that case the
+    occurrence should fall on the last day of that month (28 or 29 February), and later months that
+    do have the day should use the original day again (for example 31 March).

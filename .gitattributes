@@ -1,0 +1,5 @@
+# Keep LF line endings everywhere, so CLAUDE.md and the context files have the same bytes
+# (and the same token counts) on Windows, macOS and Linux.
+* text=auto eol=lf
+*.docx binary
+*.png binary

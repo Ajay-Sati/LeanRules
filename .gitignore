@@ -1,0 +1,30 @@
+# Secrets - never commit
+.env
+
+# Python / tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Bulky per-run files (re-created by `leanrules eval`)
+runs/transcripts/
+runs/diffs/
+runs/workspaces/
+runs/*.log
+
+# Older drafts of the project document (only the final guide is kept)
+docs/LeanRules_Project_Guide.docx
+docs/LeanRules_Project_Brief_and_Guide.docx
+docs/LeanRules Trimming Bloated Instruction Files for AI Coding Agents.docx
+docs/LeanRules_Project_Document.html
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

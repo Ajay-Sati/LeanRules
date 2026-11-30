@@ -1,0 +1,14 @@
+[project]
+name = "leanrules"
+version = "0.1.0"
+description = "Trim bloated CLAUDE.md / AGENTS.md files and measure whether the trim helped."
+requires-python = ">=3.12"
+
+[project.scripts]
+leanrules = "leanrules.cli:main"
+
+[tool.setuptools]
+packages = ["leanrules"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
